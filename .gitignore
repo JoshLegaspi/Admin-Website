@@ -1,0 +1,8 @@
+.web
+*.db
+*.py[cod]
+.states
+__pycache__/
+assets/external/
+serviceAccountKey.json
+

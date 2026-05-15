@@ -1,0 +1,36 @@
+Process granian-worker:
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\granian\server\mp.py", line 64, in wrapped
+    callback = callback_loader()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\granian\_internal.py", line 66, in load_target
+    rv = rv()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\reflex\app.py", line 614, in __call__
+    self._compile(prerender_routes=should_prerender_routes())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\reflex\app.py", line 1244, in _compile
+    self._compile_page(route, save_page=should_compile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\reflex\app.py", line 872, in _compile_page
+    component = compiler.compile_unevaluated_page(
+        route, self._unevaluated_pages[route], self.style, self.theme
+    )
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\reflex\compiler\compiler.py", line 808, in compile_unevaluated_page
+    component = into_component(page.component)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\reflex\compiler\compiler.py", line 758, in into_component
+    raise TypeError(
+        "Cannot pass a Var to a built-in function. Consider using .length() for accessing the length of an iterable Var."
+    ).with_traceback(e.__traceback__) from None
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\reflex\compiler\compiler.py", line 736, in into_component
+    component_called = component()
+  File "C:\Users\user\Desktop\OJT_Admin\OJT_Admin\pages\analytics.py", line 60, in analytics_dashboard
+    len(AdminState.monthly_users_data) > 0,
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Cannot pass a Var to a built-in function. Consider using .length() for accessing the length of an iterable Var.
+Happened while evaluating page 'analytics'
+[10:55:25] Compiling: ━╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   3%  1/29 0:00:00[ERROR] Unexpected exit from worker-1
